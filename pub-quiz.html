@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pub Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f4f4;
+    }
+    #app {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Pub Quiz</h1>
+    <div id="question-box"></div>
+    <button id="next-btn">Next Question</button>
+    <div id="results" class="hidden"></div>
+  </div>
+
+  <script>
+    let questions = [
+      { q: "What is the capital of France?", a: "Paris" },
+      { q: "Who wrote '1984'?", a: "George Orwell" },
+      { q: "What is the largest planet?", a: "Jupiter" },
+      { q: "What year did World War II end?", a: "1945" },
+      { q: "What is H2O commonly known as?", a: "Water" },
+      { q: "How many continents are there?", a: "7" },
+      { q: "What is the capital of Japan?", a: "Tokyo" },
+      { q: "Who painted the Mona Lisa?", a: "Leonardo da Vinci" },
+      { q: "How many planets are in our solar system?", a: "8" },
+      { q: "Which ocean is the largest?", a: "Pacific Ocean" },
+      { q: "What is the boiling point of water (°C)?", a: "100" },
+      { q: "Who discovered penicillin?", a: "Alexander Fleming" },
+      { q: "What is the tallest mountain in the world?", a: "Mount Everest" },
+      { q: "What is the capital of Italy?", a: "Rome" },
+      { q: "How many sides does a hexagon have?", a: "6" },
+      { q: "Who developed the theory of relativity?", a: "Albert Einstein" },
+      { q: "What is the smallest prime number?", a: "2" },
+      { q: "What gas do plants breathe in?", a: "Carbon Dioxide" },
+      { q: "How many hours in a day?", a: "24" },
+      { q: "What animal is known as the King of the Jungle?", a: "Lion" },
+      { q: "What is the currency of the USA?", a: "Dollar" },
+      { q: "What is the capital of Spain?", a: "Madrid" },
+      { q: "What is the hardest natural substance?", a: "Diamond" },
+      { q: "What is the main language in Brazil?", a: "Portuguese" },
+      { q: "What is 5 × 6?", a: "30" },
+      { q: "Who is known as the father of computers?", a: "Charles Babbage" },
+      { q: "What is the closest star to Earth?", a: "The Sun" },
+      { q: "What is the fastest land animal?", a: "Cheetah" },
+      { q: "What fruit keeps the doctor away?", a: "Apple" },
+      { q: "What is the capital of Germany?", a: "Berlin" }
+    ];
+
+    let used = [];
+    const limit = 5;
+
+    const box = document.getElementById('question-box');
+    const next = document.getElementById('next-btn');
+    const results = document.getElementById('results');
+
+    function getRandom() {
+      const index = Math.floor(Math.random() * questions.length);
+      const item = questions.splice(index, 1)[0];
+      used.push(item);
+      return item;
+    }
+
+    function showQuestion() {
+      if (used.length === limit) {
+        return endQuiz();
+      }
+
+      const q = getRandom();
+      box.classList.remove('hidden');
+      box.innerHTML = `<h2>Question ${used.length}:</h2><p>${q.q}</p>`;
+    }
+
+    function endQuiz() {
+      box.classList.add('hidden');
+      next.classList.add('hidden');
+      results.classList.remove('hidden');
+      results.innerHTML = `<h2>Quiz Complete!</h2>` +
+        used.map((item, i) => `<p><strong>${i+1}. ${item.q}</strong><br>Answer: ${item.a}</p>`).join('') +
+        `<br><button id='restart-btn'>Start Again</button>`;
+
+      document.getElementById('restart-btn').addEventListener('click', restart);
+    }
+
+    function restart() {
+      used = [];
+      results.classList.add('hidden');
+      next.classList.remove('hidden');
+      showQuestion();
+    }
+
+    next.addEventListener('click', showQuestion);
+
+    showQuestion();
+  </script>
+</body>
+</html>
